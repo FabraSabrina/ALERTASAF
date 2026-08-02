@@ -1,0 +1,36 @@
+{
+  "id": "/index.html",
+  "name": "Alerta SAF",
+  "short_name": "SAF",
+  "description": "Monitor de riesgo en tiempo real para seguridad civil y HSE. Alertas de clima, viento y tormentas fuertes. Calculadora de dispersión atmosférica",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "logo192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "captura.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide"
+    },
+    {
+      "src": "captura.png",
+      "sizes": "1280x720",
+      "type": "image/png"
+    }
+  ]
+}

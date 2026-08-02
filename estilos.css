@@ -1,0 +1,323 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #121212; /* Fondo Negro casi total */
+    color: #e0e0e0;            /* Letras gris claro (no blanco puro para no encandilar) */
+    text-align: center;
+    padding: 20px;
+}
+
+.tarjeta-clima, .tarjeta-accion {
+    background: #1e1e1e;       /* Tarjetas gris oscuro */
+    padding: 20px;
+    border-radius: 15px;
+    margin: 20px auto;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5); /* Sombra negra suave */
+    max-width: 400px;
+}
+
+/* Colores de Alerta adaptados al modo oscuro (más intensos) */
+.alerta-roja { 
+    background-color: #4a0f0f; /* Rojo oscuro de fondo */
+    border: 2px solid #ff5555; /* Borde rojo brillante */
+    color: #ffcccc;            /* Texto rojo claro */
+}
+
+.alerta-amarilla { 
+    background-color: #4b3b00; /* Amarillo oscuro de fondo */
+    border: 2px solid #ffd700; /* Borde dorado */
+    color: #fffacd;            /* Texto crema */
+}
+
+.alerta-verde { 
+    background-color: #0f3d0f; /* Verde oscuro de fondo */
+    border: 2px solid #00ff00; /* Borde verde neón */
+    color: #ccffcc;            /* Texto verde claro */
+}
+
+.neutral { 
+    background-color: #2c2c2c; 
+    border: 1px solid #555; 
+    color: #888; 
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 16px;
+    margin: 5px;
+    border-radius: 8px;
+    border: none;
+    background-color: #007bff; /* Azul estándar */
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover { 
+    background-color: #0056b3; 
+    box-shadow: 0 0 10px #007bff; /* Efecto brillo al pasar el mouse */
+}
+
+/* --- ESTILOS PÁGINA CORPORATE --- */
+
+/* Fondo especial para esta página */
+.corp-body {
+    background: #111; /* Negro casi puro */
+    color: #fff;
+    font-family: 'Roboto', sans-serif; /* O la fuente que uses */
+    margin: 0;
+}
+
+.corp-header {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.corp-header h3 {
+    font-size: 2rem;
+    margin: 10px 0;
+    letter-spacing: 2px;
+}
+
+.corp-header p {
+    color: #888;
+    font-size: 1.1rem;
+}
+
+/* Rejilla responsive */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    padding: 20px;
+    max-width: 1000px;
+    margin: 0 auto; /* Centrado */
+}
+
+/* Tarjetas */
+.service-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid #333;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    transition: transform 0.3s ease, border-color 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    border-color: #ffd700;
+}
+
+.highlight-card {
+    background: linear-gradient(145deg, rgba(255, 215, 0, 0.05), rgba(0,0,0,0));
+    border: 1px solid #554c2a;
+}
+
+.icon-wrapper { font-size: 3rem; margin-bottom: 20px; }
+
+.service-card h4 { color: #fff; margin-bottom: 15px; font-size: 1.3rem; }
+.service-card p { color: #aaa; line-height: 1.6; }
+
+/* Ejemplo de marca */
+.brand-example {
+    margin-top: 25px;
+    background: #000;
+    padding: 15px;
+    border-radius: 8px;
+    font-family: monospace;
+    border: 1px solid #333;
+}
+.saf-brand { color: #ffd700; font-weight: bold; }
+.divider { color: #555; }
+.client-brand { color: #fff; font-weight: bold; }
+
+/* Botón final */
+.corp-action {
+    text-align: center;
+    padding: 60px 20px;
+    border-top: 1px solid #222;
+    margin-top: 40px;
+}
+
+.corp-action p { color: #ccc; margin-bottom: 25px; font-size: 1.1rem;}
+
+.btn-corp {
+    display: inline-block;
+    background: #ffd700;
+    color: #000;
+    font-weight: 800;
+    text-decoration: none;
+    padding: 18px 40px;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+    transition: all 0.3s;
+}
+
+.btn-corp:hover {
+    background: #fff;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.4);
+    transform: scale(1.05);
+}
+
+
+/* --- ANIMACIÓN DE INTRODUCCIÓN (SPLASH SCREEN) --- */
+#intro-saf {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000; /* Fondo negro */
+    z-index: 9999; /* Para que esté encima de todo */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* La animación: espera 1.5s y luego se desvanece en 1s */
+    animation: desvanecerIntro 0.8s ease-out 0.8s forwards;
+}
+
+.logo-intro {
+    width: 150px; /* Tamaño del logo */
+    animation: latido 1.5s infinite; /* Un pequeño efecto de latido */
+}
+
+/* Efecto de desaparecer */
+@keyframes desvanecerIntro {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* Efecto de latido para el logo */
+@keyframes latido {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* --- ESTILOS BITÁCORA --- */
+.btn-bitacora {
+    background: #333;
+    color: #ffd700;
+    border: 1px solid #ffd700;
+    padding: 10px 20px;
+    width: 100%;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-bitacora:hover {
+    background: #ffd700;
+    color: #000;
+}
+
+.registro-item {
+    background: #222;
+    border-left: 4px solid #00d2ff;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    position: relative;
+}
+
+.registro-fecha {
+    font-size: 0.8rem;
+    color: #888;
+}
+
+.datos-auto {
+    display: flex;
+    gap: 15px;
+    background: rgba(255,255,255,0.1);
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+}
+
+.btn-borrar {
+    float: right;
+    background: none;
+    border: none;
+    color: #ff4444;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* --- ARREGLO VISUAL DEL FORMULARIO DE CAMPO --- */
+
+/* 1. Alineación y color general del formulario */
+#formulario-campo {
+    text-align: left; /* Alineamos el texto a la izquierda */
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(255,255,255,0.05); /* Un fondo gris muy sutil para separar */
+    border-radius: 12px;
+}
+
+/* 2. Estilo de las etiquetas (Títulos de cada campo) */
+#formulario-campo label {
+    display: block;       /* Que ocupen su propia línea */
+    color: #bbb;          /* Color gris claro para que se lea bien */
+    margin-bottom: 8px;   /* Espacio debajo del título */
+    font-size: 0.9rem;    /* Un poco más pequeño que el texto normal */
+    font-weight: bold;
+}
+
+/* 3. Estilo de las casillas donde se escribe (Inputs y Textarea) */
+#formulario-campo input[type="text"],
+#formulario-campo input[type="number"],
+#formulario-campo textarea {
+    width: 100%;           /* Ocupar todo el ancho */
+    padding: 12px;         /* Espacio interno cómodo */
+    margin-bottom: 20px;   /* Separación grande entre campos */
+    background-color: #222;/* Fondo oscuro */
+    border: 1px solid #444;/* Borde gris sutil */
+    border-radius: 8px;    /* Bordes redondeados */
+    color: #fff;           /* Texto blanco al escribir */
+    box-sizing: border-box;/* Importante para que no se salga del contenedor */
+    font-family: sans-serif;
+}
+
+/* Estilo especial al hacer clic en una casilla */
+#formulario-campo input:focus,
+#formulario-campo textarea:focus {
+    border-color: #ffd700; /* Borde dorado al escribir */
+    outline: none;
+}
+
+/* 4. Arreglo específico para las columnas de Temp/Viento */
+.datos-auto input[type="number"] {
+    margin-bottom: 0; /* Quitamos el margen inferior extra en esta zona */
+    text-align: center; /* Números centrados */
+    font-size: 1.1rem;
+    color: #ffd700 !important; /* Números en dorado para destacar */
+}
+
+/* 5. Estilo para el botón de elegir archivo (Foto) */
+#campo-foto {
+    background: #222;
+    color: #ddd;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px dashed #666; /* Borde punteado para indicar "arrastrar archivo" */
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 20px;
+    cursor: pointer;
+}
+
+
+/* Nueva Alerta Violeta para Tormentas */
+.alerta-violeta {
+    background: linear-gradient(135deg, #8A2BE2 0%, #4B0082 100%); /* De Violeta a Índigo */
+    color: white;
+    border: 2px solid #D8BFD8; /* Borde lila suave */
+    box-shadow: 0 0 15px rgba(138, 43, 226, 0.5); /* Resplandor violeta */
+}
+

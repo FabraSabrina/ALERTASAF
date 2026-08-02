@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alerta SAF</title>
+<link rel="icon" href="logo.png">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+    <div id="intro-saf">
+        <img src="logo.png" alt="SAF Logo" class="logo-intro">
+    </div>
+    
+    <div class="contenedor-app">
+        <h1>Alerta SAF ⚠️</h1>
+        <p>Monitor de Riesgo en Tiempo Real</p>
+
+        <div id="panel-clima" class="tarjeta-clima">
+            <h2>Cargando datos...</h2>
+            <p>Esperando conexión...</p>
+        </div>
+
+        <div id="panel-accion" class="tarjeta-accion neutral">
+            <h3>Estado: Esperando</h3>
+            <p>Seleccione tipo de usuario</p>
+        </div>
+
+        <div class="controles">
+            <button onclick="setPerfil('CIVIL')" style="background-color: #008CBA;">Soy Civil 🏠</button>
+            <button onclick="setPerfil('HSE')" style="background-color: #e67e22;">Soy HSE 👷‍♀️</button>
+        </div>
+
+        <div class="container" style="margin-top: 30px; border-top: 1px solid #333; padding-top: 20px;">
+            <h3 style="color: #ffd700; text-align: center;">📝 Bitácora de Campo</h3>
+            <button onclick="toggleBitacora()" class="btn-bitacora">
+                + NUEVO REGISTRO
+            </button>
+
+            <div id="formulario-campo" style="display: none; margin-top: 15px;">
+                <label>Tipo de Monitoreo:</label>
+                <select id="campo-tipo" style="width: 100%; padding: 12px; margin-bottom: 20px; background: #222; color: #fff; border: 1px solid #444; border-radius: 8px;">
+                    <option value="Calidad de Aire">💨 Calidad de Aire (PM10/2.5)</option>
+                    <option value="Ruidos / Sonometría">🔊 Ruidos / Sonometría</option>
+                    <option value="Carga Térmica">🔥 Carga Térmica</option>
+                    <option value="Efluentes">💧 Efluentes Líquidos</option>
+                    <option value="Suelo">🌱 Muestreo de Suelo</option>
+                    <option value="Otro">📝 Otro / Inspección Visual</option>
+                </select>
+
+                <label>Ubicación / Punto de Muestreo:</label>
+                <input type="text" id="campo-ubicacion" placeholder="Ej: Chimenea 4, Sector Norte">
+
+                <label>Condiciones Observadas:</label>
+                <textarea id="campo-notas" rows="3" placeholder="Ej: Mucho polvo en suspensión, ruido atípico..."></textarea>
+
+                <div class="datos-auto" style="display: flex; justify-content: space-between; gap: 10px;">
+                    <div style="width: 48%;">
+                        <label style="font-size: 0.8rem; color: #ccc;">🌡️ Temp (°C)</label>
+                        <input type="number" id="auto-temp" step="0.1" placeholder="--" 
+                               style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #555; background: #222; color: white; font-weight: bold;">
+                    </div>
+                    <div style="width: 48%;">
+                        <label style="font-size: 0.8rem; color: #ccc;">💨 Viento (km/h)</label>
+                        <input type="number" id="auto-viento" step="0.1" placeholder="--" 
+                               style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #555; background: #222; color: white; font-weight: bold;">
+                    </div>
+                </div>
+
+                <button onclick="guardarRegistro()" style="background: #28a745; width: 100%; color: white; padding: 10px; border: none; border-radius: 8px; font-weight: bold; margin-top: 15px;">
+                    GUARDAR DATO
+                </button>
+            </div>
+
+
+            <div id="lista-registros" style="margin-top: 20px;"></div>
+        </div>
+
+
+
+
+
+
+
+<div class="container" style="margin-top: 30px; border-top: 1px solid #333; padding-top: 20px;">
+    <h3 style="color: #28a745; text-align: center;">🛰️ Monitoreo Satelital NDVI</h3>
+    <div id="mapa-ndvi" style="height: 350px; border-radius: 12px; border: 2px solid #28a745; margin-bottom: 15px;"></div>
+    
+    <div style="background: rgba(0,0,0,0.5); padding: 12px; border-radius: 8px; font-size: 0.85rem; text-align: left; border: 1px solid #444;">
+        <p style="margin: 5px 0;"><span style="color: #ff4444;">■</span> <strong>Estrés / Suelo:</strong> Deficiencia de nutrientes.</p>
+        <p style="margin: 5px 0;"><span style="color: #ffeb3b;">■</span> <strong>Salud Media:</strong> Vigor moderado.</p>
+        <p style="margin: 5px 0;"><span style="color: #00ff00;">■</span> <strong>Alta Salud:</strong> Vegetación óptima (Nitrógeno OK).</p>
+    </div>
+</div>
+
+
+
+<!-- MÓDULO GESTIÓN AMBIENTAL (CAA Y LEGAL) -->
+<div class="container" style="margin-top: 30px; border-top: 1px solid #333; padding-top: 20px;">
+    <h3 style="color: #3498db; text-align: center;">⚖️ Cerebro Legal y Gestor CAA</h3>
+    
+    <!-- Buscador de Normativa -->
+    <div style="background: #1a1a1a; padding: 15px; border-radius: 8px; border: 1px solid #444; margin-bottom: 15px;">
+        <label style="color: #ccc; font-size: 0.9rem;">📍 Verificar Normativa por Ubicación:</label>
+        <div style="display: flex; gap: 10px; margin-top: 8px;">
+            <input type="text" id="input-ciudad-legal" placeholder="Ej: Tolosa, Neuquén, Mendoza..." style="flex: 1; padding: 10px; border-radius: 6px; border: none; background: #333; color: white;">
+            <button onclick="verificarNormativa()" style="background: #3498db; color: white; border: none; padding: 10px 15px; border-radius: 6px; font-weight: bold; cursor: pointer;">Consultar</button>
+        </div>
+        
+        <!-- Pantalla de resultados legales -->
+        <div id="panel-normativa" style="margin-top: 15px;">
+            <!-- Acá se inyecta la ley por JS -->
+        </div>
+    </div>
+
+    <!-- Gestor de Vencimientos CAA -->
+    <div style="background: #222; padding: 15px; border-radius: 8px; border: 1px solid #444;">
+        <h4 style="margin-top: 0; color: #f1c40f;">📅 Control de Certificado (CAA)</h4>
+        <label style="font-size: 0.85rem; color: #aaa;">Vencimiento del CAA actual:</label>
+        <input type="date" id="fecha-vencimiento-caa" style="width: 100%; padding: 8px; margin-top: 5px; margin-bottom: 10px; border-radius: 4px; border: 1px solid #555; background: #333; color: white;">
+        
+        <button onclick="guardarVencimientoCAA()" style="width: 100%; background: #27ae60; color: white; border: none; padding: 10px; border-radius: 6px; font-weight: bold; cursor: pointer;">
+            Guardar Fecha y Activar Alerta
+        </button>
+        
+        <p id="estado-caa" style="margin-top: 10px; font-size: 0.9rem; text-align: center; font-weight: bold;"></p>
+    </div>
+</div>
+
+
+<!-- MÓDULO DE PERFORACIONES Y SUELOS -->
+<div class="container" style="margin-top: 30px; border-top: 1px solid #333; padding-top: 20px;">
+    <h3 style="color: #e67e22; text-align: center;">💧 Registro de Perforaciones y Suelos</h3>
+    
+<div style="background: #1a1a1a; padding: 15px; border-radius: 8px; border: 1px solid #444;">
+        <label style="color: #ccc; font-size: 0.9rem;">ID del Pozo / Freatímetro:</label>
+        <input type="text" id="pozo-id" placeholder="Ej: PM-01" style="width: 100%; padding: 10px; margin-bottom: 15px; margin-top: 5px; background: #333; color: white; border: none; border-radius: 6px;">
+
+        <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+            <div style="flex: 1;">
+                <label style="color: #ccc; font-size: 0.9rem;">Cota (m):</label>
+                <input type="number" id="pozo-cota" step="0.01" style="width: 100%; padding: 10px; margin-top: 5px; background: #333; color: white; border: none; border-radius: 6px;">
+            </div>
+            <div style="flex: 1;">
+                <label style="color: #ccc; font-size: 0.9rem;">Nivel (m):</label>
+                <input type="number" id="pozo-nivel" step="0.01" style="width: 100%; padding: 10px; margin-top: 5px; background: #333; color: white; border: none; border-radius: 6px;">
+            </div>
+        </div>
+
+        <!-- NUEVA SECCIÓN DE COORDENADAS -->
+        <label style="color: #ccc; font-size: 0.9rem;">Ubicación Espacial (Lat / Lon):</label>
+        <div style="display: flex; gap: 10px; margin-top: 5px; margin-bottom: 10px;">
+            <input type="number" id="pozo-lat" step="0.000001" placeholder="Latitud" style="flex: 1; padding: 10px; background: #333; color: white; border: none; border-radius: 6px;">
+            <input type="number" id="pozo-lon" step="0.000001" placeholder="Longitud" style="flex: 1; padding: 10px; background: #333; color: white; border: none; border-radius: 6px;">
+        </div>
+
+        <!-- Botones Híbridos -->
+        <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+            <button onclick="obtenerGPSPozo()" style="flex: 1; background: #2c3e50; color: white; border: none; padding: 10px; border-radius: 6px; cursor: pointer; font-size: 0.9rem;">📍 Usar GPS</button>
+            <button onclick="abrirMapaPozos()" style="flex: 1; background: #2c3e50; color: white; border: none; padding: 10px; border-radius: 6px; cursor: pointer; font-size: 0.9rem;">🗺️ Elegir en Mapa</button>
+        </div>
+        
+        <!-- Mini mapa oculto -->
+        <div id="contenedor-mini-mapa" style="display: none; height: 200px; margin-bottom: 15px; border-radius: 6px; border: 2px solid #3498db;"></div>
+
+        <button onclick="guardarPozo()" style="width: 100%; background: #d35400; color: white; border: none; padding: 12px; border-radius: 6px; font-weight: bold; cursor: pointer; transition: 0.3s;">
+            Guardar Registro de Suelo
+        </button>
+    </div>
+    
+    <!-- Acá se van a ir listando los pozos guardados -->
+    <div id="lista-pozos" style="margin-top: 15px;"></div>
+</div>
+
+<!-- MÓDULO DE CÁLCULO DE FLUJO (MULTIPUNTO) -->
+        <div style="margin-top: 25px; text-align: center; border-top: 1px dashed #444; padding-top: 20px;">
+            <button onclick="calcularFlujo()" style="background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%); color: white; border: none; padding: 12px 20px; border-radius: 50px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 210, 255, 0.3); transition: 0.3s;">
+                🌊 Trazar Dirección del Flujo Subterráneo
+            </button>
+        </div>
+        
+        <div id="resultado-flujo" style="margin-top: 15px; color: #00d2ff; font-weight: bold; text-align: center; font-size: 0.95rem;"></div>
+        
+        <!-- Contenedor donde aparece el mapa con la flecha -->
+        <div id="contenedor-mapa-flujo" style="display: none; height: 350px; margin-top: 15px; border-radius: 8px; border: 2px solid #00d2ff;"></div>
+
+
+        <div style="margin-top: 30px; text-align: center;">
+            <p style="color: #aaa; font-size: 14px; margin-bottom: 10px;">Herramientas de Ingeniería</p>
+            <a href="calculadora.html" style="text-decoration: none;">
+                <button style="background: linear-gradient(135deg, #463d50 0%, #556581 100%); color: rgb(255, 253, 253); border: none; padding: 12px 25px; border-radius: 50px; font-size: 16px; font-weight: bold; cursor: pointer; width: 80%; max-width: 300px;">
+                 Calculadora de Dispersión
+                </button>
+            </a>
+
+            <div style="margin-top: 20px;">
+                <a href="corporate.html" class="btn-corporate">SERVICIOS PARA EMPRESAS</a>
+            </div>
+        </div>
+
+        <script src="satelite.js"></script> <script src="cerebro.js"></script>
+        <script src="cerebro.js"></script>
+
+        <footer style="width: 100%; text-align: center; margin-top: 60px; padding: 20px 0; color: #4a4a4a; border-top: 1px solid #222; font-size: 11px;">
+            <div style="max-width: 900px; margin: 0 auto; padding: 0 15px;">
+                <p style="margin: 0; line-height: 1.6;">
+                    <strong>AVISO DE SEGURIDAD:</strong> 
+                    Alerta SAF es una herramienta de asistencia basada en datos satelitales de terceros (Tomorrow.io / OpenWeather).
+                    <strong>No reemplaza</strong> los instrumentos de medición certificados en obra ni exime de responsabilidad al profesional a cargo.
+                    Ante duda o discrepancia, prevalece el criterio profesional y la normativa local vigente.
+                </p>
+                <p style="margin-top: 8px; font-weight: 600; color: #666;">
+                    &copy; 2025 Alerta SAF. Todos los derechos reservados.
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <button onclick="toggleInfo()" style="position: fixed; bottom: 20px; right: 20px; background: #333; color: #ffd700; border: 1px solid #ffd700; border-radius: 50%; width: 40px; height: 40px; font-weight: bold; font-size: 1.2rem; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.5); z-index: 1000;">
+        i
+    </button>
+
+    <div id="modal-info" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 2000; align-items: center; justify-content: center;">
+        <div style="background: #1a1a1a; padding: 25px; border-radius: 15px; width: 90%; max-width: 500px; max-height: 80vh; overflow-y: auto; border: 1px solid #444; text-align: left; position: relative;">
+            <button onclick="toggleInfo()" style="position: absolute; top: 15px; right: 15px; background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; z-index: 10;">✕</button>
+
+            <h3 style="color: #ffd700; text-align: center; margin-top: 0; border-bottom: 1px solid #333; padding-bottom: 15px;">
+                SAF <span style="font-size: 0.8rem; color: #888; font-weight: normal;">v1.2.0</span>
+            </h3>
+
+            <p style="color: #ddd; font-size: 0.9rem; line-height: 1.6;">
+                <strong>SAF</strong> es una plataforma web progresiva (PWA) diseñada para el monitoreo meteorológico en tiempo real y la gestión de riesgos operativos. Integra inteligencia satelital, bitácoras de campo y herramientas de cálculo de dispersión atmosferica utilizando el modelo Gaussiano.
+            </p>
+
+            <h4 style="color: #00d2ff; margin-bottom: 10px;">⚙️ Arquitectura Técnica</h4>
+            <ul style="color: #bbb; font-size: 0.85rem; padding-left: 20px; line-height: 1.5;">
+                <li><strong>Motor Redundante:</strong> Doble consulta API (Tomorrow.io + OpenWeather) para garantizar la disponibilidad de información metereológica (Failover).</li>
+                <li><strong>Perfilado HSE:</strong> Matrices de decisión para izajes, trabajos en altura y riesgo eléctrico.</li>
+                <li><strong>Persistencia Local:</strong> Base de datos en dispositivo (LocalStorage) para funcionamiento offline.</li>
+            </ul>
+
+            <h4 style="color: #00d2ff; margin-bottom: 10px;">📐 Modelización Ambiental</h4>
+            <p style="color: #bbb; font-size: 0.85rem; line-height: 1.5;">
+                Implementación del <strong>Modelo Gaussiano de Dispersión</strong> (Pasquill-Gifford) para estimar la dispersión y concentración de contaminantes según la estabilidad atmosférica.
+            </p>
+
+            <h4 style="color: #00d2ff; margin-bottom: 10px;">📝 Gestión de Campo</h4>
+            <p style="color: #bbb; font-size: 0.85rem; line-height: 1.5;">
+                Bitácora digital con trazabilidad de monitoreos (PM10/2.5, Ruidos, Suelo) y reportabilidad automatizada.
+            </p>
+
+            <hr style="border-color: #333; margin: 20px 0;">
+
+            <div style="text-align: center;">
+                <p style="color: #e9e7e7; font-weight: bold; font-size: 1rem;margin-bottom: 5px;">Desarrollado por:</p>
+                <p style="color: #c9ac06; font-size: 0.95rem; margin-top: 0;font-weight: normal;">Ing. Sabrina Fabra</p>
+                
+                <a href="https://www.linkedin.com/in/fabrasabrina" target="_blank" style="display: inline-block; margin-top: 10px; background: #0077b5; color: white; text-decoration: none; padding: 10px 25px; border-radius: 50px; font-size: 0.9rem; font-weight: bold;">
+                    Ver Perfil Profesional
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    /* // 🛑 SERVICE WORKER APAGADO TEMPORALMENTE 🛑
+    // Lo comentamos para que no te guarde archivos viejos en caché mientras programamos las cosas nuevas.
+    // Lo volvemos a encender el día que subas la app a producción.
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js')
+        .then(() => console.log('Service Worker Registrado ✅'))
+        .catch(error => console.log('Error SW:', error));
+    }
+    */
+    </script>
+
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

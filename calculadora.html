@@ -1,0 +1,138 @@
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e1e1e">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Calculadora Gauss | Alerta SAF</title>
+        <link rel="stylesheet" href="estilos.css">
+        <style>
+            /* Estilos específicos para la calculadora */
+            body { 
+                
+            /* 1. Fondo: Capa negra suave (0.3) para que la Tierra brille más */
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('tierra1.jpg');
+            
+            /* 2. Ajuste de foto: "Cover" hace que la tierra llene la pantalla */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            
+            color: #fff;
+            font-family: sans-serif;
+            padding: 20px;
+            min-height: 100vh;
+            margin: 0; /* Importante para quitar bordes blancos */
+            }
+        
+
+            .container { max-width: 800px; margin: 0 auto; background: rgba(35, 37, 53, 0.822); padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(61, 61, 61, 0.1); }
+            h2 { color: #fffeff; border-bottom: 2px solid #eee; padding-bottom: 10px; margin-top: 40px; }
+            label { display: block; margin-top: 15px; font-weight: bold; font-size: 16px; color: rgb(255, 251, 251);margin-bottom: 5px;}
+            input, select { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
+            button { width: 100%; background: linear-gradient(135deg, #1b2053 0%, #6b7b94 100%); color: white; padding: 12px; border: none; border-radius: 8px; font-size: 16px; margin-top: 20px; cursor: pointer; transition: 0.3s; }
+            button:hover { transform: scale(1.02); }
+            .resultado { background: #0f2243; padding: 15px; border-radius: 5px; margin-top: 15px; border-left: 5px solid #655a9e; font-weight: bold; }
+            .btn-volver { display: inline-block; padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 20px; margin-bottom: 20px; font-weight: bold; }
+        </style>
+    </head>
+    <body>
+
+        <a href="index.html" class="btn-volver">⬅ Volver al Inicio</a>
+
+        <div class="container">
+            <h1 style="text-align: center; color: #f9f9f9;">Calculadora de Dispersión Atmosférica</h1>
+            <p style="text-align: center; color: #686868;">Modelo Gaussiano para Ingeniería Ambiental</p>
+
+    <div id="alertas-hse" style="margin-top: 15px; margin-bottom: 20px; display: flex; flex-direction: column; gap: 10px;">
+                </div>
+
+
+            <h2>1. Parámetro de Estabilidad (S)</h2>
+            <label>Temperatura ambiente (Ta) [K]:</label>
+            <input type="number" id="Ta_S" placeholder="Ej: 293" step="0.01">
+            <label>ΔTa/ΔZ (Gradiente) [K/m]:</label> 
+            <div style="display: flex; gap: 10px;">
+                <input type="number" id="deltaTa" placeholder="ΔTa (273)" step="0.01">
+                <input type="number" id="deltaZ" placeholder="ΔZ (1000)" step="0.01">
+            </div>
+            <button onclick="calcularS()">Calcular S</button>
+            <p id="resultadoS" class="resultado">Resultado S: -- seg⁻²</p>
+
+
+            <h2>2. Parámetro de Flotabilidad (F)</h2>
+            <label>Radio de Chimenea (R) [m]:</label>
+            <input type="number" id="R_chim" placeholder="Radio (m)">
+            <label>Velocidad Salida Gas (Vs) [m/s]:</label>
+            <input type="number" id="Vs_chim" placeholder="Velocidad (m/s)">
+            <label>Temperatura Ambiente (Ta) [K]:</label>
+            <input type="number" id="Ta_F" placeholder="Ta (K)">
+            <label>Temperatura Salida Gas (Ts) [K]:</label>
+            <input type="number" id="Ts_chim" placeholder="Ts (K)">
+            <button onclick="calcularF()">Calcular F</button>
+            <p id="resultadoF" class="resultado">Resultado F: -- m⁴/s³</p>
+
+
+            <h2>3. Distancia Real Xf (Plume Rise)</h2>
+            <label>Velocidad del viento (U) [m/s]:</label>
+            <input type="number" id="U_viento" placeholder="Velocidad viento a altura chimenea">
+            <label>Parámetro S (calculado arriba):</label>
+            <input type="number" id="S_input" placeholder="Valor S">
+            <button onclick="calcularXf()">Calcular Xf</button>
+            <p id="resultadoXf" class="resultado">Resultado Xf: -- m</p>
+
+
+            <h2>4. Condición de Briggs (Altura Efectiva)</h2>
+            <label>Parámetro F (calculado arriba):</label>
+            <input type="number" id="F_input" placeholder="Valor F">
+            <label>Distancia Xf (calculada arriba):</label>
+            <input type="number" id="Xf_input" placeholder="Valor Xf">
+            <button onclick="calcularBriggs()">Calcular Altura Pluma (Δh)</button>
+            <p id="resultadoBriggs" class="resultado">Elevación de Pluma: -- m</p>
+
+
+            <h2>5. Coeficientes de Dispersión (σy, σz)</h2>
+            <label>Distancia X [m]:</label>
+            <input type="number" id="distancia_X" placeholder="Distancia a la fuente">
+            <label>Clase de Estabilidad (Pasquill):</label>
+            <select id="atmosfera">
+                <option value="A">A - Muy inestable</option>
+                <option value="B">B - Inestable</option>
+                <option value="C">C - Ligeramente inestable</option>
+                <option value="D">D - Neutra</option>
+                <option value="E">E - Estable</option>
+                <option value="F">F - Muy estable</option>
+            </select>
+            <button onclick="calcularSigmas()">Calcular Sigmas</button>
+            <p id="resultadoSigmas" class="resultado">σy: -- m <br> σz: -- m</p>
+
+
+            <h2>6. Concentración (C) - Gauss</h2>
+            <label>Caudal Másico (Q) [g/s o mg/s]:</label>
+            <input type="number" id="Q_input" placeholder="Tasa de emisión">
+            <label>Velocidad Viento (U) [m/s]:</label>
+            <input type="number" id="U_gauss" placeholder="Viento">
+            <label>Sigma Y (σy) [m]:</label>
+            <input type="number" id="sigmaY_input" placeholder="σy">
+            <label>Sigma Z (σz) [m]:</label>
+            <input type="number" id="sigmaZ_input" placeholder="σz">
+            <label>Posición Y (Lateral) [m]:</label>
+            <input type="number" id="pos_Y" value="0" placeholder="0 para eje central">
+            <label>Altura Receptor Z [m]:</label>
+            <input type="number" id="pos_Z" value="0" placeholder="0 para nivel suelo">
+            <label>Altura Efectiva Chimenea H [m]:</label>
+            <input type="number" id="H_efectiva" placeholder="Altura física + Elevación pluma">
+            
+            <button onclick="calcularGauss()"> CALCULAR CONCENTRACIÓN</button>
+            <p id="resultadoGauss" class="resultado" style="font-size: 1.2em; color: #f5f1f1;">Concentración C: --</p>
+
+    <div style="background: rgb(5, 27, 65); min-height: 300px; padding: 15px; border-radius: 12px; margin-top: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+                <canvas id="graficoGauss"></canvas>
+            </div>
+
+        </div> <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="gauss.js"></script>
